@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #EEF2F3;
+    color: #1E293B;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+}
+
+/* ====================================================
+   MODERN SAAS SOFT DEPTH & PASTEL DASHBOARD DESIGN SYSTEM
+   ==================================================== */
+
+/* Base Raised White Card */
+.card-saas {
+  background: #FFFFFF;
+  border-radius: 1.25rem; /* ~20px */
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 16px -2px rgba(18, 63, 66, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+}
+
+.card-saas-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -6px rgba(18, 63, 66, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.03), inset 0 1px 0 #FFFFFF;
+  border-color: rgba(18, 63, 66, 0.18);
+}
+
+/* 3D Class Alias for backward compatibility */
+.card-3d {
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 16px -2px rgba(18, 63, 66, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+}
+.card-3d-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -6px rgba(18, 63, 66, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.03), inset 0 1px 0 #FFFFFF;
+  border-color: rgba(18, 63, 66, 0.18);
+}
+
+/* ====================================================
+   SOFT PASTEL STATISTIC CARDS WITH SUBTLE VERTICAL TEXTURE
+   ==================================================== */
+
+/* 1. Pale Green Card */
+.card-pastel-green, .card-3d-mint {
+  background: #E8F5E9;
+  border: 1px solid #C8E6C9;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 16px -2px rgba(46, 125, 50, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card-pastel-green:hover, .card-3d-mint:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -5px rgba(46, 125, 50, 0.12), inset 0 1px 0 #FFFFFF;
+}
+
+/* 2. Soft Aqua Card */
+.card-pastel-aqua, .card-3d-blue {
+  background: #E0F7FA;
+  border: 1px solid #B2EBF2;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 16px -2px rgba(0, 131, 143, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card-pastel-aqua:hover, .card-3d-blue:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -5px rgba(0, 131, 143, 0.12), inset 0 1px 0 #FFFFFF;
+}
+
+/* 3. Muted Peach / Dusty Rose Card */
+.card-pastel-peach, .card-3d-peach {
+  background: #FBE9E7;
+  border: 1px solid #FFCCBC;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 16px -2px rgba(216, 67, 21, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card-pastel-peach:hover, .card-3d-peach:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -5px rgba(216, 67, 21, 0.12), inset 0 1px 0 #FFFFFF;
+}
+
+/* 4. Soft Lavender Card */
+.card-pastel-lavender, .card-3d-lavender {
+  background: #EDE7F6;
+  border: 1px solid #D1C4E9;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 16px -2px rgba(81, 45, 168, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card-pastel-lavender:hover, .card-3d-lavender:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -5px rgba(81, 45, 168, 0.12), inset 0 1px 0 #FFFFFF;
+}
+
+/* 5. Light Blue-Gray Card */
+.card-pastel-bluegray {
+  background: #ECEFF1;
+  border: 1px solid #CFD8DC;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 16px -2px rgba(55, 71, 79, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card-pastel-bluegray:hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -5px rgba(55, 71, 79, 0.12), inset 0 1px 0 #FFFFFF;
+}
+
+/* Subtle decorative vertical pill shapes in card background */
+.deco-shape-vertical {
+  position: absolute;
+  right: 12px;
+  bottom: -8px;
+  display: flex;
+  gap: 6px;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.deco-shape-bar {
+  width: 12px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+/* ====================================================
+   BUTTONS: PRIMARY BLUE #0072D8 & WHITE SAAS
+   ==================================================== */
+
+.btn-teal-primary, .btn-3d-primary, .btn-blue-primary {
+  background-color: #0072D8;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px -2px rgba(0, 114, 216, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 600;
+}
+.btn-teal-primary:hover, .btn-3d-primary:hover, .btn-blue-primary:hover {
+  background-color: #005CB0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -3px rgba(0, 114, 216, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn-teal-primary:active, .btn-3d-primary:active, .btn-blue-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(0, 114, 216, 0.25);
+}
+
+.btn-saas-white, .btn-3d-white {
+  background: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid #E2E8F0;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 600;
+}
+.btn-saas-white:hover, .btn-3d-white:hover {
+  background-color: #F8FAFC;
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 6px 16px -3px rgba(0, 114, 216, 0.08);
+}
+.btn-saas-white:active, .btn-3d-white:active {
+  transform: translateY(1px);
+}
+
+/* ====================================================
+   SIDEBAR NAVIGATION PILL STYLES
+   ==================================================== */
+
+.sidebar-pill-active {
+  background-color: #0072D8 !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px -2px rgba(0, 114, 216, 0.35);
+}
+.sidebar-pill-active svg {
+  color: #FFFFFF !important;
+}
+
+.sidebar-pill-inactive {
+  color: #64748B;
+  border-radius: 9999px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sidebar-pill-inactive:hover {
+  background-color: rgba(226, 232, 240, 0.6);
+  color: #0072D8;
+  transform: translateX(2px);
+}
+.sidebar-pill-inactive:hover svg {
+  color: #0072D8;
+}
+
+/* Minimal glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 8px 24px -4px rgba(18, 63, 66, 0.05);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EEF2F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Leaflet Container Styling */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+  z-index: 10;
+}
