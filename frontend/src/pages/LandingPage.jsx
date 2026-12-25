@@ -105,7 +105,7 @@ export const LandingPage = () => {
                 <span>Connected Healthcare & Medicine Access</span>
               </div>
 
-              <h1 className="text-4xl sm:5xl lg:text-6xl font-extrabold text-[#1E293B] tracking-tight leading-[1.15]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E293B] tracking-tight leading-[1.15]">
                 Your Health, Connected to Your <span className="text-[#0072D8] underline decoration-[#0072D8]/30">Medicines.</span>
               </h1>
 

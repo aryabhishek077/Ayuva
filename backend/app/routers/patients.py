@@ -69,7 +69,7 @@ def get_patient_dashboard(
                 .filter(
                     MedicineLog.patient_medicine_id == m.id,
                     MedicineLog.scheduled_time == sched.reminder_time,
-                    MedicineLog.logged_at >= datetime.now(timezone.utc).replace(hour=0, minute=0, second=0)
+                    MedicineLog.logged_at >= datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
                 )
                 .first()
             )
@@ -82,6 +82,7 @@ def get_patient_dashboard(
                 "strength": m.medicine.strength,
                 "form": m.medicine.form,
                 "dosage": m.dosage,
+                "notes": m.notes,
                 "time": sched.reminder_time,
                 "status": item_status,
                 "log_id": log.id if log else None
@@ -284,22 +285,35 @@ def log_medicine_intake(
     if not pm:
         raise HTTPException(status_code=404, detail="Medication schedule not found.")
 
+    normalized_status = data.status.upper()
+    if normalized_status not in ("TAKEN", "MISSED"):
+        raise HTTPException(status_code=400, detail="Status must be 'TAKEN' or 'MISSED'.")
+
     new_log = MedicineLog(
         patient_medicine_id=pm.id,
         scheduled_time=data.scheduled_time,
-        status=data.status.upper(),
+        status=normalized_status,
         logged_at=datetime.now(timezone.utc)
     )
     db.add(new_log)
 
     # If marked TAKEN, decrement current quantity
-    if data.status.upper() == "TAKEN":
-        consumed = int(pm.dosage_units or 1)
+    if normalized_status == "TAKEN":
+        consumed = max(1, int(round(pm.dosage_units or 1)))
         pm.current_quantity = max(0, (pm.current_quantity or 0) - consumed)
 
     db.commit()
     db.refresh(new_log)
-    return MedicineLogResponse.model_validate(new_log)
+    return MedicineLogResponse(
+        id=new_log.id,
+        patient_medicine_id=new_log.patient_medicine_id,
+        medicine_name=pm.medicine.name if pm.medicine else None,
+        strength=pm.medicine.strength if pm.medicine else None,
+        form=pm.medicine.form if pm.medicine else None,
+        scheduled_time=new_log.scheduled_time,
+        status=new_log.status,
+        logged_at=new_log.logged_at,
+    )
 
 @router.get("/medicine-logs", response_model=List[MedicineLogResponse])
 def get_medicine_logs(
@@ -315,7 +329,19 @@ def get_medicine_logs(
         .limit(100)
         .all()
     )
-    return [MedicineLogResponse.model_validate(l) for l in logs]
+    return [
+        MedicineLogResponse(
+            id=l.id,
+            patient_medicine_id=l.patient_medicine_id,
+            medicine_name=l.patient_medicine.medicine.name if l.patient_medicine and l.patient_medicine.medicine else None,
+            strength=l.patient_medicine.medicine.strength if l.patient_medicine and l.patient_medicine.medicine else None,
+            form=l.patient_medicine.medicine.form if l.patient_medicine and l.patient_medicine.medicine else None,
+            scheduled_time=l.scheduled_time,
+            status=l.status,
+            logged_at=l.logged_at,
+        )
+        for l in logs
+    ]
 
 @router.get("/medicines", response_model=List[MedicineResponse])
 def get_all_medicines(db: Session = Depends(get_db)):

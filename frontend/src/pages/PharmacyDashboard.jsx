@@ -10,7 +10,7 @@ import {
   LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
-import { inventoryAPI, requestAPI, analyticsAPI, patientAPI } from '../services/api';
+import { inventoryAPI, requestAPI, analyticsAPI, patientAPI, pharmacyAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 export const PharmacyDashboard = () => {
@@ -25,6 +25,7 @@ export const PharmacyDashboard = () => {
   const [requests, setRequests] = useState([]);
   const [requestFilter, setRequestFilter] = useState('ALL');
   const [inventory, setInventory] = useState([]);
+  const [pharmacyProfile, setPharmacyProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
   // Demand Analytics state
@@ -57,15 +58,17 @@ export const PharmacyDashboard = () => {
 
   const fetchDashboardData = async () => {
     try {
-      const [reqsRes, invRes, catRes] = await Promise.all([
+      const [reqsRes, invRes, catRes, profRes] = await Promise.all([
         requestAPI.getRequests(),
         inventoryAPI.getPharmacyInventory(pharmacyId),
         patientAPI.getAllCatalogMedicines(),
+        pharmacyAPI.getPharmacy(pharmacyId).catch(() => ({ data: null })),
       ]);
       setRequests(reqsRes.data);
       setInventory(invRes.data);
       setCatalog(catRes.data);
-      if (invRes.data.length > 0 && !selectedMedId) {
+      setPharmacyProfile(profRes.data);
+      if (invRes.data.length > 0 && !invRes.data.some((it) => it.medicine_id === selectedMedId)) {
         setSelectedMedId(invRes.data[0].medicine_id);
       }
     } catch (e) {
@@ -1364,17 +1367,19 @@ export const PharmacyDashboard = () => {
 
             <div className="p-3.5 rounded-2xl bg-[#F8FAFC]/50 border border-[#E2E8F0]">
               <span className="text-[10px] font-bold uppercase text-ayuva-gray block">Address</span>
-              <span className="text-sm font-bold text-ayuva-dark">100 Feet Rd, Indiranagar, Bengaluru, Karnataka</span>
+              <span className="text-sm font-bold text-ayuva-dark">{pharmacyProfile?.address || 'Address not set'}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="p-3.5 rounded-2xl bg-[#F8FAFC]/50 border border-[#E2E8F0]">
-                <span className="text-[10px] font-bold uppercase text-ayuva-gray block">Operating Hours</span>
-                <span className="text-sm font-bold text-emerald-600">Open 24/7</span>
+                <span className="text-[10px] font-bold uppercase text-ayuva-gray block">Contact Phone</span>
+                <span className="text-sm font-bold text-emerald-600">{pharmacyProfile?.phone || 'Not provided'}</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#F8FAFC]/50 border border-[#E2E8F0]">
                 <span className="text-[10px] font-bold uppercase text-ayuva-gray block">GPS Coordinates</span>
-                <span className="text-sm font-bold text-ayuva-dark font-mono">12.9719&deg; N, 77.6412&deg; E</span>
+                <span className="text-sm font-bold text-ayuva-dark font-mono">
+                  {pharmacyProfile ? `${pharmacyProfile.latitude.toFixed(4)}\u00b0 N, ${pharmacyProfile.longitude.toFixed(4)}\u00b0 E` : '—'}
+                </span>
               </div>
             </div>
           </div>

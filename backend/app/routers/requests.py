@@ -100,7 +100,7 @@ def get_availability_requests(
     requests = query.order_by(AvailabilityRequest.created_at.desc()).all()
 
     results = []
-    now = datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
 
     for r in requests:
         items_list = []
@@ -116,7 +116,6 @@ def get_availability_requests(
                 "confirmed_quantity": it.confirmed_quantity
             })
 
-        now = datetime.utcnow()
         res_data = None
         if r.reservation:
             res = r.reservation
@@ -157,6 +156,8 @@ def confirm_availability_request(
     req = db.query(AvailabilityRequest).filter(AvailabilityRequest.id == id).first()
     if not req:
         raise HTTPException(status_code=404, detail="Request not found.")
+    if current_user.role != "admin" and (not current_user.pharmacy or req.pharmacy_id != current_user.pharmacy.id):
+        raise HTTPException(status_code=403, detail="Not authorized to confirm requests for this pharmacy.")
 
     req.status = "CONFIRMED"
     req.updated_at = datetime.now(timezone.utc)
@@ -203,6 +204,8 @@ def decline_availability_request(
     req = db.query(AvailabilityRequest).filter(AvailabilityRequest.id == id).first()
     if not req:
         raise HTTPException(status_code=404, detail="Request not found.")
+    if current_user.role != "admin" and (not current_user.pharmacy or req.pharmacy_id != current_user.pharmacy.id):
+        raise HTTPException(status_code=403, detail="Not authorized to decline requests for this pharmacy.")
 
     req.status = "NOT_AVAILABLE"
     req.updated_at = datetime.now(timezone.utc)
@@ -249,6 +252,8 @@ def create_reservation(
     req = db.query(AvailabilityRequest).filter(AvailabilityRequest.id == request_id).first()
     if not req:
         raise HTTPException(status_code=404, detail="Request not found.")
+    if current_user.role != "admin" and req.patient_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Not authorized to reserve this request.")
 
     if req.status != "CONFIRMED":
         raise HTTPException(
@@ -275,7 +280,7 @@ def create_reservation(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     exp = reservation.expires_at.replace(tzinfo=None) if reservation.expires_at else now
     secs_rem = max(0, int((exp - now).total_seconds()))
 
@@ -302,7 +307,7 @@ def get_reservation(id: int, db: Session = Depends(get_db)):
     if not res:
         raise HTTPException(status_code=404, detail="Reservation not found.")
 
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     exp = res.expires_at.replace(tzinfo=None) if res.expires_at else now
     secs_rem = max(0, int((exp - now).total_seconds()))
 

@@ -82,7 +82,7 @@ export const AdminDashboard = () => {
         
         {/* Pharmacies List */}
         <div className="glass-card rounded-3xl p-6 bg-white border border-[#E2E8F0] shadow-card">
-          <h2 className="text-base font-extrabold text-ayuva-dark mb-4">Pharmacies (Bengaluru Cluster)</h2>
+          <h2 className="text-base font-extrabold text-ayuva-dark mb-4">Registered Pharmacies</h2>
           <div className="space-y-3">
             {pharmacies.map((p) => (
               <div key={p.id} className="p-3.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between text-xs">

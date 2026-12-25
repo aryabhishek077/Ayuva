@@ -130,6 +130,9 @@ class MedicineLogCreate(BaseModel):
 class MedicineLogResponse(BaseModel):
     id: int
     patient_medicine_id: int
+    medicine_name: Optional[str] = None
+    strength: Optional[str] = None
+    form: Optional[str] = None
     scheduled_time: str
     status: str
     logged_at: datetime

@@ -115,6 +115,10 @@ def get_prescription_by_id(
     p = db.query(Prescription).filter(Prescription.id == id).first()
     if not p:
         raise HTTPException(status_code=404, detail="Prescription not found")
+    if current_user.role != "admin":
+        profile = db.query(PatientProfile).filter(PatientProfile.user_id == current_user.id).first()
+        if not profile or p.patient_id != profile.id:
+            raise HTTPException(status_code=403, detail="Not authorized to view this prescription")
 
     return PrescriptionResponse(
         id=p.id,
@@ -144,6 +148,10 @@ def add_prescription_item(
     p = db.query(Prescription).filter(Prescription.id == id).first()
     if not p:
         raise HTTPException(status_code=404, detail="Prescription not found")
+    if current_user.role != "admin":
+        profile = db.query(PatientProfile).filter(PatientProfile.user_id == current_user.id).first()
+        if not profile or p.patient_id != profile.id:
+            raise HTTPException(status_code=403, detail="Not authorized to modify this prescription")
 
     med = db.query(Medicine).filter(Medicine.id == item_in.medicine_id).first()
     if not med:

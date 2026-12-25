@@ -245,13 +245,15 @@ export const MyMedicinesPage = () => {
                 {logs.map((log) => (
                   <tr key={log.id} className="hover:bg-[#FFF5F7]/30 transition-colors">
                     <td className="py-3.5 px-4 font-bold text-[#263238]">
-                      {new Date(log.created_at).toLocaleString()}
+                      {log.logged_at ? new Date(log.logged_at).toLocaleString() : '—'}
                     </td>
                     <td className="py-3.5 px-4 font-extrabold text-[#263238]">
-                      {log.schedule?.user_medicine?.medicine?.name}
+                      {log.medicine_name
+                        ? `${log.medicine_name}${log.strength ? ` ${log.strength}` : ''}${log.form ? ` (${log.form})` : ''}`
+                        : `Medicine #${log.patient_medicine_id}`}
                     </td>
                     <td className="py-3.5 px-4 font-bold text-[#7A7A7A]">
-                      {log.schedule?.reminder_time}
+                      {log.scheduled_time || '—'}
                     </td>
                     <td className="py-3.5 px-4">
                       <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
@@ -263,7 +265,7 @@ export const MyMedicinesPage = () => {
                       </span>
                     </td>
                     <td className="py-3.5 px-4 text-[#7A7A7A] font-medium">
-                      {log.is_in_app_confirmed ? 'Confirmed In-App' : 'Automatic'}
+                      Logged In-App
                     </td>
                   </tr>
                 ))}

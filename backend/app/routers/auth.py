@@ -16,12 +16,19 @@ def register(user_in: UserRegister, db: Session = Depends(get_db)):
             detail="A user with this email address already exists."
         )
 
+    role = user_in.role.lower()
+    if role not in ("patient", "pharmacy"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Self-registration is only allowed for 'patient' or 'pharmacy' roles."
+        )
+
     hashed_pw = hash_password(user_in.password)
     new_user = User(
         name=user_in.name,
         email=user_in.email.lower(),
         password_hash=hashed_pw,
-        role=user_in.role.lower()
+        role=role
     )
     db.add(new_user)
     db.flush()

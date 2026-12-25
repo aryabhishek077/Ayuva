@@ -10,7 +10,7 @@ def release_expired_reservations(db: Session):
     Find all active reservations whose expires_at timestamp has passed.
     Release the reserved stock back to available stock and update statuses.
     """
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     # Filter active reservations where expiration is in the past
     expired_reservations = (
         db.query(Reservation)
@@ -85,7 +85,7 @@ def reserve_stock(
     inv.reserved_stock = (inv.reserved_stock or 0) + quantity
 
     from datetime import timedelta
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     expires_at = now + timedelta(minutes=duration_minutes)
 
     reservation = Reservation(

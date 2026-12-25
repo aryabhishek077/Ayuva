@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Pill, User, Store, Lock, Mail, Phone, MapPin, ArrowRight, Sparkles } from 'lucide-react';
 import { useAuth, DEMO_ACCOUNTS } from '../context/AuthContext';
@@ -7,6 +7,11 @@ export const AuthPage = () => {
   const [searchParams] = useSearchParams();
   const initialTab = searchParams.get('tab') === 'register' ? 'register' : 'login';
   const [tab, setTab] = useState(initialTab);
+  useEffect(() => {
+    const t = searchParams.get('tab') === 'register' ? 'register' : 'login';
+    setTab(t);
+    setError('');
+  }, [searchParams]);
   const [role, setRole] = useState('patient'); // patient, pharmacy
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

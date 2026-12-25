@@ -62,9 +62,13 @@ def search_medicine_inventory(
         med_query = med_query.filter(Medicine.form.ilike(f"%{form.strip()}%"))
 
     target_med = med_query.first()
-    # Fallback to default first medicine if no exact match found
     if not target_med:
+        # Only fall back when no specific medicine filter was supplied
+        if query or strength or form:
+            return []
         target_med = db.query(Medicine).first()
+        if not target_med:
+            return []
 
     # 2. Discover real nearby pharmacies around user's exact coordinates
     nearby_pharmacies_data = sync_or_get_pharmacies(db, actual_lat, actual_lon, radius)
@@ -262,6 +266,9 @@ def update_inventory_item(
     item = db.query(Inventory).filter(Inventory.id == id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Inventory item not found.")
+
+    if current_user.role != "admin" and (not current_user.pharmacy or item.pharmacy_id != current_user.pharmacy.id):
+        raise HTTPException(status_code=403, detail="Not authorized to modify this pharmacy's inventory.")
 
     if data.total_stock is not None:
         item.total_stock = data.total_stock

@@ -15,6 +15,7 @@ def calculate_moving_average_demand(
     """
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=days)
+    disclaimer = "Demand prediction based on historical sales moving average. Prototype demonstration."
 
     sales = (
         db.query(Sale)
@@ -27,10 +28,37 @@ def calculate_moving_average_demand(
         .all()
     )
 
+    window_end = now
+    if not sales:
+        # If no sales fall within the last `days`, use the latest recorded `days`-day window
+        latest_sale = (
+            db.query(Sale)
+            .filter(
+                Sale.pharmacy_id == pharmacy_id,
+                Sale.medicine_id == medicine_id
+            )
+            .order_by(Sale.sale_date.desc())
+            .first()
+        )
+        if latest_sale and latest_sale.sale_date:
+            window_end = latest_sale.sale_date if latest_sale.sale_date.tzinfo else latest_sale.sale_date.replace(tzinfo=timezone.utc)
+            hist_cutoff = window_end - timedelta(days=days)
+            sales = (
+                db.query(Sale)
+                .filter(
+                    Sale.pharmacy_id == pharmacy_id,
+                    Sale.medicine_id == medicine_id,
+                    Sale.sale_date >= hist_cutoff
+                )
+                .order_by(Sale.sale_date.asc())
+                .all()
+            )
+            disclaimer = "Demand prediction based on most recent available historical sales window. Prototype demonstration."
+
     history_map = {}
     # Pre-populate all days with 0 so the chart has a continuous timeline
     for d in range(days):
-        day_date = (now - timedelta(days=days - 1 - d)).strftime("%Y-%m-%d")
+        day_date = (window_end - timedelta(days=days - 1 - d)).strftime("%Y-%m-%d")
         history_map[day_date] = 0
 
     for s in sales:
@@ -77,7 +105,7 @@ def calculate_moving_average_demand(
         "historical_sales_days": days,
         "historical_data": historical_data,
         "model_name": "Moving Average (Demand Forecasting)",
-        "disclaimer": "Demand prediction based on historical sales moving average. Prototype demonstration."
+        "disclaimer": disclaimer
     }
 
 def calculate_stock_coverage(

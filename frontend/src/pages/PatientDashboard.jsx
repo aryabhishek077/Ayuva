@@ -466,7 +466,7 @@ export const PatientDashboard = () => {
                       <td className="py-3 px-3 font-bold text-[#1E293B] whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
                           <Clock className="w-3.5 h-3.5 text-[#64748B]" />
-                          <span>{item.scheduled_time}</span>
+                          <span>{item.time}</span>
                         </div>
                       </td>
 
@@ -516,7 +516,7 @@ export const PatientDashboard = () => {
                         <div className="flex items-center justify-end gap-2">
                           {!isTaken && (
                             <button
-                              onClick={() => handleMarkDose(item.patient_medicine_id, item.scheduled_time, 'TAKEN')}
+                              onClick={() => handleMarkDose(item.patient_medicine_id, item.time, 'TAKEN')}
                               disabled={actionLoading}
                               className="btn-teal-primary px-3 py-1 text-[11px] font-semibold flex items-center gap-1"
                             >
@@ -526,7 +526,7 @@ export const PatientDashboard = () => {
                           )}
                           {!isTaken && !isMissed && (
                             <button
-                              onClick={() => handleMarkDose(item.patient_medicine_id, item.scheduled_time, 'MISSED')}
+                              onClick={() => handleMarkDose(item.patient_medicine_id, item.time, 'MISSED')}
                               disabled={actionLoading}
                               className="btn-saas-white px-2.5 py-1 text-[11px] font-medium text-[#64748B] hover:text-[#D84315]"
                             >

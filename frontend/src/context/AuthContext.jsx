@@ -37,7 +37,13 @@ export const DEMO_ACCOUNTS = {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('ayuva_user');
-    return saved ? JSON.parse(saved) : null;
+    if (!saved) return null;
+    try {
+      return JSON.parse(saved);
+    } catch (e) {
+      localStorage.removeItem('ayuva_user');
+      return null;
+    }
   });
   const [token, setToken] = useState(() => localStorage.getItem('ayuva_token'));
   const [loading, setLoading] = useState(true);

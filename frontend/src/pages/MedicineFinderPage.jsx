@@ -369,6 +369,11 @@ export const MedicineFinderPage = () => {
       }));
     } catch (e) {
       console.error('Confirmation request failed:', e);
+      if (e.response?.status === 401) {
+        alert('Please log in as a patient to send an availability request.');
+      } else {
+        alert(e.response?.data?.detail || 'Could not send availability request. Please try again.');
+      }
     } finally {
       setRequestingId(null);
     }
@@ -951,7 +956,11 @@ export const MedicineFinderPage = () => {
                   selectedPharmacy={selectedPharmacy}
                   routeGeometry={activeRouteGeometry}
                   onSelectPharmacy={(pharm) => {
-                    if (!pharm) return;
+                    if (!pharm) {
+                      setSelectedPharmacy(null);
+                      setActiveRouteGeometry(null);
+                      return;
+                    }
                     const match = (results || []).find(r => r?.pharmacy?.id === pharm.id);
                     if (match) {
                       handleSelectPharmacy(match);
